@@ -1,0 +1,7 @@
+# Naive version on purpose: Maven and JDK image, no layer order, runs as root
+FROM maven:3-eclipse-temurin-21
+WORKDIR /app
+COPY . .
+RUN mvn -B -ntp package -DskipTests
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "target/demo-0.0.1-SNAPSHOT.jar"]
