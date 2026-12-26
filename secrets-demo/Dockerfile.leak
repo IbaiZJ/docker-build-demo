@@ -1,0 +1,4 @@
+# Wrong on purpose: the value of TOKEN can be read with docker history
+FROM alpine:3.20
+ARG TOKEN=my-secret-value
+RUN echo "using token" > /dev/null
